@@ -1,0 +1,55 @@
+# DRPP v2 Real Competition Vehicle Configuration
+# Specs: wheelbase=1.212m, max_steering=0.3491 rad (20 deg), v_max=5.56 m/s (20 km/h)
+# Matches `local_path/config/local_path.yaml`
+
+vehicle:
+  wheel_base: 1.212           # [m] 실차 축간거리
+  max_steering_angle: 0.3491  # [rad] 최대 조향각 (20.0 deg)
+  steering_sign: 1.0          # 실차/MORAI 기준 +1.0 (FSDS 검증 시 -1.0)
+
+lfd:
+  min: 2.0                    # [m] 최소 Lookahead Distance (실차 2.0 ~ 8.0m 대역)
+  max: 8.0                    # [m] 최대 Lookahead Distance (실제 상한: min(max, 0.98 * local_path_length))
+  path_length_ratio: 0.98     # 4m 단축 로컬 경로에서도 끝점을 넘지 않도록 보호
+  max_rate: 4.0               # [m/s] 초당 LFD 최대 변화율
+  smoothing_alpha: 1.0
+
+speed_profile:
+  v_min: 1.0                  # [m/s]
+  v_max: 5.56                 # [m/s] = 20 km/h (local_path.yaml과 동일)
+  a_lat_max: 5.0              # [m/s^2] local_path.yaml과 동일
+  a_accel_max: 1.5            # [m/s^2] local_path.yaml a_max=1.0 근방
+  a_brake_max: 3.0            # [m/s^2]
+
+pid:
+  kp_accel: 0.08
+  ki_accel: 0.02
+  kd_accel: 0.0
+  kp_brake: 0.12
+  ki_brake: 0.02
+  kd_brake: 0.0
+  integral_limit: 1.0
+
+local_path:
+  num_obs_waypoints: 10       # local_path_samples: 10
+  s_min: 4.0                  # [m] local_path.yaml과 동일
+  s_max: 10.0                 # [m] local_path.yaml과 동일
+  dtheta_clamp_deg: 60.0      # [deg] local_path.yaml과 동일
+
+rule_based_lfd:
+  # 실차 속도 대역(0~5.56 m/s) 비교 기준선: 1.0 ~ 3.2m
+  k_v: 0.4
+  b_v: 1.0
+
+ros:
+  control_rate_hz: 20.0       # local_path_real 루프 주기 (20Hz)
+  path_mode: "local"          # local_path_real의 /local_path + /target_v 직접 구독
+  topics:
+    local_path: "/local_path"
+    global_path: "/trajectory"
+    target_speed: "/target_v"
+    odom: "/pose"
+    speed: "/fsds/gss"
+    imu: "/fsds/imu"
+    control_cmd: "/fsds/control_command"
+  publish_markers: false

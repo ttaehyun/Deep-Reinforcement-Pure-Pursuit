@@ -1,0 +1,54 @@
+# DRPP v2 Vehicle & Controller Configuration
+# Competition vehicle (ERP / FSD) and FSDS simulator presets
+
+vehicle:
+  wheel_base: 1.55            # [m] FSDS=1.55 (ERP42 실차 적용 시 1.04~1.05 또는 차량 제원으로 변경)
+  max_steering_angle: 1.0     # [rad] 최대 조향각 (ERP42 실차: ~0.49 rad / 28 deg)
+  steering_sign: -1.0         # FSDS ControlCommand.steering 부호(-1.0). 실차/MORAI는 +1.0으로 조정
+
+lfd:
+  min: 1.0                    # [m] 최소 Lookahead Distance
+  max: 5.0                    # [m] 최대 Lookahead Distance (실제 상한은 min(max, safety_ratio * local_path_length))
+  path_length_ratio: 0.98     # 로컬 경로 끝점을 넘지 않도록 하는 안전 비율
+  max_rate: 4.0               # [m/s] 초당 LFD 최대 변화율 (Rate Limiter, 0 이하이면 비활성)
+  smoothing_alpha: 1.0        # 1.0이면 EMA 스무딩 미적용 (rate limiter만 사용)
+
+speed_profile:
+  v_min: 1.5                  # [m/s] 룰베이스 곡률 속도 프로파일 하한 (FSDS / 2D 비교용)
+  v_max: 10.0                 # [m/s] 최대 속도 (대회 실차 local_path.yaml: 5.56 m/s = 20 km/h)
+  a_lat_max: 5.0              # [m/s^2] 최대 허용 횡가속도 (local_path.yaml 기준 5.0)
+  a_accel_max: 2.5            # [m/s^2] 전방 가속 한계
+  a_brake_max: 4.0            # [m/s^2] 후방 감속 한계
+
+pid:
+  kp_accel: 0.08
+  ki_accel: 0.02
+  kd_accel: 0.0
+  kp_brake: 0.12
+  ki_brake: 0.02
+  kd_brake: 0.0
+  integral_limit: 1.0
+
+local_path:
+  num_obs_waypoints: 10       # 관측에 넣는 정규화 호길이 웨이포인트 개수 (10% ~ 100%)
+  s_min: 4.0                  # [m] local_path_real.cpp의 s_min과 동일
+  s_max: 10.0                 # [m] local_path_real.cpp의 s_max과 동일
+  dtheta_clamp_deg: 60.0      # [deg] cubic spline tan(dtheta) 발산 방지 클램프
+
+rule_based_lfd:
+  # 룰베이스 비교 기준선: lfd = clip(k_v * current_speed + b_v, min, min(max, 0.98*path_len))
+  k_v: 0.4
+  b_v: 1.0
+
+ros:
+  control_rate_hz: 20.0       # local_path_real 기본 루프 주기 (20Hz; FSDS 고속은 50Hz 가능)
+  path_mode: "local"          # "local" (/local_path 직접 추종) | "global" (글로벌 경로에서 Frenet 로컬 경로 생성)
+  topics:
+    local_path: "/local_path"
+    global_path: "/trajectory"
+    target_speed: "/target_v"
+    odom: "/fsds/testing_only/odom"
+    speed: "/fsds/gss"
+    imu: "/fsds/imu"
+    control_cmd: "/fsds/control_command"
+  publish_markers: false      # 추론 시 불필요한 RViz 마커 발행 비활성화 (속도 최적화)

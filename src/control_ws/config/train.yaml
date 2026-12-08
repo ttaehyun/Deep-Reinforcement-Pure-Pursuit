@@ -1,0 +1,75 @@
+# DRPP v2 Reinforcement Learning Training Configuration
+# Supported algorithms: tqc (default), crossq, sac, td3
+
+experiment:
+  name: "drpp_v2_tqc"
+  seed: 42
+  output_dir: "models"
+  use_wandb: false
+  wandb_project: "DRPP_v2"
+
+algorithm:
+  name: "tqc"                 # tqc | crossq | sac | td3
+  device: "auto"              # auto | cuda | cpu
+  total_timesteps: 400000
+  n_envs: 8                   # sim2d 병렬 환경 수 (fsds 모드에서는 자동으로 1)
+  learning_rate: 3.0e-4
+  batch_size: 256
+  buffer_size: 300000
+  learning_starts: 5000
+  gamma: 0.99
+  tau: 0.005
+  train_freq: 1
+  gradient_steps: 1
+  net_arch: [64, 64]          # 경량 MLP (추론 < 0.05ms, 25차원 제어에 충분)
+  # TQC 전용 파라미터
+  tqc_top_quantiles_to_drop_per_net: 2
+  tqc_n_quantiles: 25
+  tqc_n_critics: 2
+  # TD3 전용 파라미터 (algo=td3 선택 시 사용)
+  td3_action_noise_sigma: 0.15
+
+callbacks:
+  eval_freq: 10000            # 전체 스텝 기준 평가 주기
+  n_eval_episodes: 5
+  checkpoint_freq: 50000      # 모델 + VecNormalize + ReplayBuffer 주기적 저장
+  save_replay_buffer: true
+
+sim2d:
+  dt: 0.05                    # 제어 주기 20Hz (local_path_real.cpp와 동일)
+  physics_substeps: 5         # 내부 물리 100Hz
+  max_episode_steps: 1500     # 75초
+  max_cte_terminate: 2.2      # [m] 목표 차선 대비 이탈 종료 기준
+  tracks:
+    - "src/control_ws/path/CompetitionTestMap1.txt"
+    - "src/control_ws/path/CompetitionTestMap2.txt"
+    - "src/control_ws/path/training_map.txt"
+    - "src/control_ws/path/competition_map_testday2_centerline.txt"
+  include_random_tracks: true
+  lane_width_range: [1.8, 3.0]        # Inside ↔ Outside 두 전역경로 간격 [m]
+  lane_switch_prob_per_sec: 0.12      # 초당 차선 스위칭(회피/추월) 확률
+  obstacle_shorten_prob_per_sec: 0.08 # 초당 장애물 경로 단축 이벤트 확률
+  # Domain Randomization (Sim-to-Real 강인성)
+  domain_randomization:
+    enabled: true
+    wheel_base_scale: [0.65, 1.10]    # ERP42(~1.05m) ~ FSDS(1.55m) 범위 커버
+    steering_tau: [0.02, 0.12]        # [s] 조향 1차 지연 시정수
+    steering_delay_steps: [0, 2]      # [steps] 조향 순수 통신/액추에이터 지연 (0~100ms)
+    accel_tau: [0.20, 0.70]           # [s] 종방향 속도 추종 1차 지연 시정수
+    understeer_grad: [0.0, 0.015]     # 고속 코너링 언더스티어/슬립 근사 계수
+    v_max_range: [4.5, 10.0]          # [m/s] 대회(5.56m/s) ~ FSDS(10m/s) 속도 대역 모두 학습
+    a_lat_max_range: [3.5, 6.0]       # [m/s^2] 노면 그립 변화
+    obs_noise:
+      pos_std: 0.03                   # [m]
+      yaw_std: 0.015                  # [rad]
+      speed_std: 0.08                 # [m/s]
+      yaw_rate_std: 0.02              # [rad/s]
+
+reward:
+  w_cte: -2.0                 # 목표 차선 CTE^2 페널티
+  w_heading: -1.5             # 목표 차선 Heading Error^2 페널티
+  w_steer_rate: -1.2          # 조향 변화율 (Δsteer)^2 페널티 (진동 억제)
+  w_lfd_rate: -0.15           # LFD 변화율 (Δlfd)^2 페널티
+  w_progress: 1.5             # 전방 진행 거리(m) 보상
+  w_alive: 0.05               # 생존 보상
+  termination_penalty: -50.0  # 트랙 이탈 종료 페널티

@@ -1,178 +1,510 @@
 #!/usr/bin/env python3
+"""Train DRPP v2 1D LFD policies in 2D parallel simulation or FSDS ROS.
 
-# ---------------------------------
-# 필요한 라이브러리들을 import 합니다.
-# ---------------------------------
-import rospy
+Supports switching algorithms via YAML or `--algo`:
+    tqc (default) | crossq | sac | td3
+
+Example:
+    python3 src/control_ws/scripts/train_agent.py --mode sim2d
+    python3 src/control_ws/scripts/train_agent.py --mode sim2d --algo crossq --n-envs 8
+    python3 src/control_ws/scripts/train_agent.py --mode fsds --resume models/drpp_v2_tqc/final_model
+"""
+
+from __future__ import annotations
+
+import argparse
 import os
+import sys
+from pathlib import Path
+from typing import Any, Callable, Dict, Optional, Tuple
+
 import numpy as np
-from stable_baselines3 import TD3
-from stable_baselines3.common.noise import NormalActionNoise
-from stable_baselines3.common.callbacks import BaseCallback, CallbackList 
-from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+import yaml
 
-# ★★★ W&B 관련 라이브러리 추가 ★★★
-import wandb
-from wandb.integration.sb3 import WandbCallback
+# Allow running directly without `catkin_make` install
+_PKG_SRC = Path(__file__).resolve().parents[1] / "src"
+if str(_PKG_SRC) not in sys.path:
+    sys.path.insert(0, str(_PKG_SRC))
 
-from pipeline import DrappEnv
+from drpp.envs.sim2d_env import Sim2DLfdEnv
+from drpp.fast_policy import export_sb3_to_npz
 
-relearning = True
-# -------------------------------------------------------------------
-# 학습 중 Ctrl+C를 눌렀을 때 안전하게 종료하고 모델을 저장하기 위한 콜백 클래스
-# -------------------------------------------------------------------
-class RosShutdownCallback(BaseCallback):
-    """
-    매 스텝마다 rospy.is_shutdown()을 확인하여,
-    Ctrl+C가 눌렸을 때 학습을 안전하게 중단시키는 콜백.
-    """
-    def __init__(self, verbose=0):
-        super(RosShutdownCallback, self).__init__(verbose)
 
-    def _on_step(self) -> bool:
-        """
-        이 함수는 훈련 중 매 스텝마다 호출됩니다.
-        False를 반환하면 훈련이 중단됩니다.
-        """
-        # rospy.is_shutdown()이 True가 되면 (Ctrl+C를 누르면)
-        if rospy.is_shutdown():
-            rospy.logwarn("ROS shutdown signal received. Stopping training...")
-            return False # 훈련 루프에 "중단하라"는 신호를 보냅니다.
-        
-        # 그 외의 경우에는 계속 훈련을 진행합니다.
-        return True
-class CustomLoggingCallback(BaseCallback):
-    """
-    훈련 중 발생하는 actor_loss와 critic_loss를
-    매 스텝마다 W&B에 직접 로깅하는 커스텀 콜백.
-    """
-    def __init__(self, verbose=0):
-        super(CustomLoggingCallback, self).__init__(verbose)
+def _load_yaml(path: Path) -> Dict[str, Any]:
+    with open(path, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
 
-    def _on_step(self) -> bool:
-        # SB3의 내부 logger에서 가장 최근 값들을 가져옵니다.
-        if 'train/actor_loss' in self.logger.name_to_value and 'train/critic_loss' in self.logger.name_to_value:
-            wandb.log({
-                'actor_loss': self.logger.name_to_value['train/actor_loss'],
-                'critic_loss': self.logger.name_to_value['train/critic_loss']
-            })
-        return True
 
-# ---------------------------------
-# 메인 실행 함수
-# ---------------------------------
-def main():
-    """
-    Stable Baselines3와 DrappEnv를 사용하여 RL 에이전트를 훈련시키는 메인 함수.
-    """
-    # ★★★ 1. W&B 실행(run) 초기화 ★★★
-    # 이 코드는 학습 시작 전에 W&B 서버에 새로운 실험을 등록합니다.
-    run = wandb.init(
-        project="DRAPP_TD3",  # W&B 프로젝트 이름 (자유롭게 설정)
-        name="competition_map2_v15", # 이번 실험의 이름 (자유롭게 설정)
-        sync_tensorboard=True,      # SB3의 TensorBoard 로그를 W&B로 자동 동기화
-        monitor_gym=True,           # 환경의 통계(보상 등)를 자동으로 기록
-        save_code=True,             # 실행 코드를 W&B에 저장하여 재현성 확보
-    )
-    if relearning:
-        # --- 불러올 모델과 환경 파일 경로 ---
-        MODEL_PATH = "competition_map2_v14.zip"
-        ENV_STATS_PATH = "competition_map2_v14.pkl"
-        if not os.path.exists(MODEL_PATH) or not os.path.exists(ENV_STATS_PATH):
-            rospy.logerr("Model or environment stats file not found!")
-            return
-    try:
-        # 1. 강화학습 환경을 생성합니다.
-        # DrappEnv의 __init__ 메소드에서 rospy.init_node()가 호출됩니다.
-        env = DrappEnv()
-        rospy.loginfo("Environment created. Starting training...")
+def _resolve_algo_class(algo_name: str) -> Any:
+    name = algo_name.strip().lower()
+    if name == "tqc":
+        try:
+            from sb3_contrib import TQC
+        except ImportError as exc:
+            raise ImportError(
+                "TQC requires `sb3-contrib`. Install it with: pip install sb3-contrib"
+            ) from exc
+        return TQC
+    if name == "crossq":
+        try:
+            from sb3_contrib import CrossQ
+        except ImportError as exc:
+            raise ImportError(
+                "CrossQ requires `sb3-contrib>=2.4.0`. Install it with: pip install -U sb3-contrib"
+            ) from exc
+        return CrossQ
+    if name == "sac":
+        from stable_baselines3 import SAC
 
-        env = DummyVecEnv([lambda: env])
+        return SAC
+    if name == "td3":
+        from stable_baselines3 import TD3
 
-        if relearning:
-            # ★★★ 2. 저장된 VecNormalize 통계 불러오기 ★★★
-            # 주의: 훈련 환경(training_env)을 False로 설정하여 통계가 업데이트되지 않도록 함
-            rospy.loginfo(f"Loading environment stats from {ENV_STATS_PATH}")
-            env = VecNormalize.load(ENV_STATS_PATH, env)
-            # 재학습을 위해 훈련 모드로 다시 설정
-            env.training = True
-        else:
-            env = VecNormalize(env, norm_obs=True, norm_reward=True, clip_obs = 10.0)
-            rospy.loginfo("Environment wrapped with VecNormalize.")
-        # 2. 액션 노이즈(Action Noise)를 설정합니다.
-        # 에이전트의 탐험(Exploration)을 돕기 위해 행동에 약간의 무작위성을 부여합니다.
-        n_actions = env.action_space.shape[-1]
-        action_noise = NormalActionNoise(mean=np.zeros(n_actions), sigma=0.15 * np.ones(n_actions))
-        
-        # 3. 안전 종료 콜백 객체를 생성합니다.
-        shutdown_callback = RosShutdownCallback()
+        return TD3
+    raise ValueError(f"Unsupported algorithm '{algo_name}'. Choose from: tqc, crossq, sac, td3.")
 
-        # ★★★ 2. W&B 콜백 생성 ★★★
-        # SB3가 학습하는 동안 W&B에 로그를 보내도록 설정합니다.
-        wandb_callback = WandbCallback(
-            model_save_path=f"models/{run.id}", # W&B에 모델을 주기적으로 저장하려면 주석 해제
-            verbose=2,
+
+def _make_sim2d_env(
+    vehicle_cfg: Dict[str, Any],
+    train_cfg: Dict[str, Any],
+    rank: int,
+    seed: int,
+    eval_mode: bool = False,
+) -> Callable[[], Any]:
+    from stable_baselines3.common.monitor import Monitor
+
+    def _init() -> Any:
+        env = Sim2DLfdEnv(
+            vehicle_cfg=vehicle_cfg,
+            train_cfg=train_cfg,
+            eval_mode=eval_mode,
+            seed=seed + rank,
         )
-        custom_logging_callback = CustomLoggingCallback()
-        # ★★★ 3. 여러 콜백을 리스트로 묶기 ★★★
-        # 기존의 RosShutdownCallback과 새로운 WandbCallback을 함께 사용합니다.
-        callback_list = CallbackList([shutdown_callback, wandb_callback, custom_logging_callback])
+        return Monitor(env)
 
-        if relearning:
-            rospy.loginfo(f"Loading model from {MODEL_PATH}")
-            model = TD3.load(
-                MODEL_PATH,
-                env=env,
-                # 이전 replay buffer를 이어서 사용하려면 아래 주석 해제
-                load_replay_buffer=True, 
-                tensorboard_log=f"runs/{run.id}" # TensorBoard 로그 경로 재설정
+    return _init
+
+
+def _make_fsds_env(
+    vehicle_cfg: Dict[str, Any],
+    train_cfg: Dict[str, Any],
+    eval_mode: bool = False,
+) -> Callable[[], Any]:
+    from stable_baselines3.common.monitor import Monitor
+    from drpp.envs.fsds_env import FsdsLfdEnv
+
+    def _init() -> Any:
+        env = FsdsLfdEnv(vehicle_cfg=vehicle_cfg, train_cfg=train_cfg, eval_mode=eval_mode)
+        return Monitor(env)
+
+    return _init
+
+
+def _build_callbacks(
+    train_cfg: Dict[str, Any],
+    vehicle_cfg: Dict[str, Any],
+    save_dir: Path,
+    eval_env: Optional[Any],
+    n_envs: int,
+    mode: str,
+    use_wandb: bool,
+    render_train: bool = False,
+    render_every: int = 4,
+) -> Tuple[Any, Optional[Any]]:
+    from stable_baselines3.common.callbacks import (
+        BaseCallback,
+        CallbackList,
+        CheckpointCallback,
+        EvalCallback,
+    )
+
+    cb_cfg = train_cfg.get("callbacks", {})
+    callbacks = []
+
+    if mode == "fsds":
+        import rospy
+
+        class RosShutdownCallback(BaseCallback):
+            def _on_step(self) -> bool:
+                if rospy.is_shutdown():
+                    rospy.logwarn("ROS shutdown received. Stopping training cleanly...")
+                    return False
+                return True
+
+        callbacks.append(RosShutdownCallback())
+
+    ckpt_freq = max(1, int(cb_cfg.get("checkpoint_freq", 50000)) // max(1, n_envs))
+    callbacks.append(
+        CheckpointCallback(
+            save_freq=ckpt_freq,
+            save_path=str(save_dir / "checkpoints"),
+            name_prefix="drpp",
+            save_replay_buffer=bool(cb_cfg.get("save_replay_buffer", True)),
+            save_vecnormalize=True,
+        )
+    )
+
+    if eval_env is not None:
+        lfd_cfg = vehicle_cfg.get("lfd", {})
+
+        class SaveBestVecNormAndNpzCallback(BaseCallback):
+            def _on_step(self) -> bool:
+                vec_env = self.model.get_vec_normalize_env()
+                if vec_env is not None:
+                    vec_env.save(str(save_dir / "best_vecnormalize.pkl"))
+                export_sb3_to_npz(
+                    self.model,
+                    out_path=save_dir / "best_policy.npz",
+                    vec_normalize=vec_env,
+                    lfd_min=float(lfd_cfg.get("min", 1.0)),
+                    lfd_max=float(lfd_cfg.get("max", 5.0)),
+                    path_length_ratio=float(lfd_cfg.get("path_length_ratio", 0.98)),
+                    max_rate=float(lfd_cfg.get("max_rate", 4.0)),
+                )
+                return True
+
+        eval_freq = max(1, int(cb_cfg.get("eval_freq", 10000)) // max(1, n_envs))
+        callbacks.append(
+            EvalCallback(
+                eval_env,
+                best_model_save_path=str(save_dir),
+                log_path=str(save_dir / "eval_logs"),
+                eval_freq=eval_freq,
+                n_eval_episodes=int(cb_cfg.get("n_eval_episodes", 5)),
+                deterministic=True,
+                callback_on_new_best=SaveBestVecNormAndNpzCallback(),
             )
-            rospy.loginfo("Model and environment loaded successfully.")
+        )
 
-            # 5. 모델 추가 훈련을 시작합니다.
-            rospy.loginfo("Resuming model training...")
-            model.learn(
-                total_timesteps=1000000,     # ★ 추가로 훈련할 스텝 수
-                reset_num_timesteps=False,  # ★ 이전 타임스텝에서 이어서 카운트
-                log_interval=1,
-                callback=callback_list
+    if render_train and mode == "sim2d":
+        import math
+        import matplotlib.pyplot as plt
+
+        class LiveTrainRenderCallback(BaseCallback):
+            """Real-time Matplotlib 2D viewer for single-env training exploration."""
+
+            def __init__(self, every: int = 4):
+                super().__init__()
+                self.every = max(1, int(every))
+                self.ep_count = 0
+                self.ep_rew = 0.0
+                self.last_track = ""
+                self.hist_xy: list = []
+                self.lfds: list = []
+                self.speeds: list = []
+                self.ctes: list = []
+                plt.ion()
+                self.fig = plt.figure(figsize=(13, 6))
+                gs = self.fig.add_gridspec(2, 2, width_ratios=[1.6, 1.0])
+                self.ax_map = self.fig.add_subplot(gs[:, 0])
+                self.ax_lfd = self.fig.add_subplot(gs[0, 1])
+                self.ax_cte = self.fig.add_subplot(gs[1, 1])
+
+            def _get_sim_env(self) -> Any:
+                env0 = self.training_env.envs[0]
+                return env0.unwrapped if hasattr(env0, "unwrapped") else env0
+
+            def _on_step(self) -> bool:
+                if not plt.fignum_exists(self.fig.number):
+                    print("[DRPP] Live render window closed. Stopping training cleanly...")
+                    return False
+
+                sim_env = self._get_sim_env()
+                st = sim_env.get_render_state()
+                track_name = st.get("track_name", "Unknown")
+
+                rewards = self.locals.get("rewards")
+                dones = self.locals.get("dones")
+                if rewards is not None:
+                    self.ep_rew += float(rewards[0])
+
+                if track_name != self.last_track:
+                    self.last_track = track_name
+                    self.ep_count += 1
+                    print(f"[TRAIN] Ep {self.ep_count} (step {self.num_timesteps}) | Track: {track_name}")
+
+                self.hist_xy.append((st["x"], st["y"]))
+                self.lfds.append(st["lfd"])
+                self.speeds.append(st["v"])
+                self.ctes.append(st["cte"])
+
+                if self.n_calls % self.every == 0:
+                    ax_m = self.ax_map
+                    ax_m.clear()
+                    b_xy, o_xy = st["base_xy"], st["outside_xy"]
+                    c0 = "#1f77b4" if st["target_lane"] == 0 else "#bbbbbb"
+                    c1 = "#1f77b4" if st["target_lane"] == 1 else "#bbbbbb"
+                    ax_m.plot(b_xy[:, 0], b_xy[:, 1], "--", color=c0, lw=1.2, label="Inside")
+                    ax_m.plot(o_xy[:, 0], o_xy[:, 1], "--", color=c1, lw=1.2, label="Outside")
+                    if len(self.hist_xy) > 1:
+                        hx, hy = zip(*self.hist_xy[-150:])
+                        ax_m.plot(hx, hy, "-", color="#2ca02c", lw=1.8, alpha=0.85, label="Driven")
+                    lp_xy = st["local_path_world"]
+                    ax_m.plot(lp_xy[:, 0], lp_xy[:, 1], "-o", color="#ff7f0e", lw=2.0, ms=3, label="/local_path")
+                    lx, ly = st["lookahead_world"]
+                    ax_m.scatter([lx], [ly], color="#d62728", s=55, zorder=6, label="Lookahead")
+                    ax_m.scatter([st["x"]], [st["y"]], color="#111111", s=65, zorder=7, label="Car")
+                    ax_m.arrow(
+                        st["x"], st["y"],
+                        1.6 * math.cos(st["yaw"]), 1.6 * math.sin(st["yaw"]),
+                        head_width=0.4, color="#111111", zorder=7,
+                    )
+                    ax_m.set_xlim(st["x"] - 18.0, st["x"] + 18.0)
+                    ax_m.set_ylim(st["y"] - 18.0, st["y"] + 18.0)
+                    ax_m.set_aspect("equal")
+                    ax_m.set_title(
+                        f"LIVE TRAIN | Step {self.num_timesteps} | Ep {self.ep_count} (Rew={self.ep_rew:.1f})\n"
+                        f"Track: {track_name} | v={st['v']:.1f}/{st['target_v']:.1f} m/s | LFD={st['lfd']:.2f} m"
+                    )
+                    ax_m.legend(loc="upper right", fontsize=8)
+                    ax_m.grid(True, alpha=0.3)
+
+                    self.ax_lfd.clear()
+                    self.ax_lfd.plot(self.lfds[-150:], color="#ff7f0e", label="LFD [m]")
+                    self.ax_lfd.plot(self.speeds[-150:], color="#1f77b4", alpha=0.7, label="Speed [m/s]")
+                    self.ax_lfd.set_title("LFD & Speed")
+                    self.ax_lfd.legend(loc="upper right", fontsize=8)
+                    self.ax_lfd.grid(True, alpha=0.3)
+
+                    self.ax_cte.clear()
+                    self.ax_cte.plot(self.ctes[-150:], color="#d62728", label="CTE [m]")
+                    self.ax_cte.axhline(0.0, color="#666666", lw=0.8)
+                    self.ax_cte.set_title("Cross Track Error")
+                    self.ax_cte.legend(loc="upper right", fontsize=8)
+                    self.ax_cte.grid(True, alpha=0.3)
+                    plt.pause(0.001)
+
+                if dones is not None and bool(dones[0]):
+                    self.ep_rew = 0.0
+                    self.hist_xy.clear()
+                    self.last_track = ""
+                return True
+
+        callbacks.append(LiveTrainRenderCallback(every=render_every))
+
+    wandb_run = None
+    if use_wandb:
+        import wandb
+        from wandb.integration.sb3 import WandbCallback
+
+        exp_cfg = train_cfg.get("experiment", {})
+        wandb_run = wandb.init(
+            project=exp_cfg.get("wandb_project", "DRPP_v2"),
+            name=exp_cfg.get("name", "drpp_v2"),
+            config={"train": train_cfg, "vehicle": vehicle_cfg, "mode": mode},
+            sync_tensorboard=True,
+        )
+        callbacks.append(WandbCallback(verbose=1))
+
+    return CallbackList(callbacks), wandb_run
+
+
+def parse_args() -> argparse.Namespace:
+    pkg_root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description="Train DRPP v2 1D LFD agent.")
+    parser.add_argument("--mode", choices=["sim2d", "fsds"], default="sim2d")
+    parser.add_argument(
+        "--vehicle-config",
+        type=Path,
+        default=pkg_root / "config" / "vehicle.yaml",
+    )
+    parser.add_argument(
+        "--train-config",
+        type=Path,
+        default=pkg_root / "config" / "train.yaml",
+    )
+    parser.add_argument("--algo", type=str, default=None, help="Override algorithm (tqc|crossq|sac|td3)")
+    parser.add_argument("--device", type=str, default=None, help="Override device (auto|cuda|cpu)")
+    parser.add_argument("--timesteps", type=int, default=None, help="Override total_timesteps")
+    parser.add_argument("--n-envs", type=int, default=None, help="Override parallel env count for sim2d")
+    parser.add_argument(
+        "--resume",
+        type=Path,
+        default=None,
+        help="Path prefix or .zip model to resume/fine-tune (loads matching .pkl and replay buffer if present)",
+    )
+    parser.add_argument("--output-dir", type=Path, default=None)
+    parser.add_argument("--wandb", action="store_true", help="Enable Weights & Biases logging")
+    parser.add_argument(
+        "--render-train",
+        action="store_true",
+        help="Show live 2D training visualization (forces n_envs=1; useful for inspecting tracks & exploration)",
+    )
+    parser.add_argument("--render-every", type=int, default=4, help="Redraw interval in steps for --render-train")
+    return parser.parse_args()
+
+
+def main() -> None:
+    from stable_baselines3.common.noise import NormalActionNoise
+    from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNormalize
+
+    args = parse_args()
+    vehicle_cfg = _load_yaml(args.vehicle_config)
+    train_cfg = _load_yaml(args.train_config)
+
+    exp_cfg = train_cfg.get("experiment", {})
+    algo_cfg = train_cfg.get("algorithm", {})
+    lfd_cfg = vehicle_cfg.get("lfd", {})
+
+    algo_name = (args.algo or algo_cfg.get("name", "tqc")).lower()
+    device = str(args.device or algo_cfg.get("device", "auto"))
+    total_timesteps = int(args.timesteps or algo_cfg.get("total_timesteps", 400000))
+    seed = int(exp_cfg.get("seed", 42))
+    n_envs = 1 if (args.mode == "fsds" or args.render_train) else int(args.n_envs or algo_cfg.get("n_envs", 8))
+
+    out_root = args.output_dir or Path(exp_cfg.get("output_dir", "models"))
+    run_name = f"{exp_cfg.get('name', 'drpp_v2')}_{args.mode}_{algo_name}"
+    save_dir = out_root / run_name
+    save_dir.mkdir(parents=True, exist_ok=True)
+    tb_dir = save_dir / "tb_logs"
+
+    # Build vectorized training environment
+    if args.mode == "sim2d":
+        env_fns = [_make_sim2d_env(vehicle_cfg, train_cfg, i, seed, eval_mode=False) for i in range(n_envs)]
+        vec_env: Any = SubprocVecEnv(env_fns) if n_envs > 1 else DummyVecEnv(env_fns)
+        eval_raw = DummyVecEnv([_make_sim2d_env(vehicle_cfg, train_cfg, 1000, seed, eval_mode=True)])
+    else:
+        vec_env = DummyVecEnv([_make_fsds_env(vehicle_cfg, train_cfg, eval_mode=False)])
+        eval_raw = None
+
+    # Resolve optional resume paths
+    resume_zip: Optional[Path] = None
+    resume_pkl: Optional[Path] = None
+    resume_rb: Optional[Path] = None
+    if args.resume is not None:
+        base = args.resume
+        resume_zip = base if base.suffix == ".zip" else base.with_suffix(".zip")
+        if not resume_zip.exists():
+            raise FileNotFoundError(f"Resume model not found: {resume_zip}")
+        for cand in [
+            resume_zip.with_suffix(".pkl"),
+            resume_zip.parent / "vecnormalize.pkl",
+            resume_zip.parent / "best_vecnormalize.pkl",
+        ]:
+            if cand.exists():
+                resume_pkl = cand
+                break
+        for cand in [
+            resume_zip.parent / f"{resume_zip.stem}_replay_buffer.pkl",
+            resume_zip.parent / "replay_buffer.pkl",
+        ]:
+            if cand.exists():
+                resume_rb = cand
+                break
+
+    if resume_pkl is not None:
+        print(f"[DRPP] Loading VecNormalize stats from {resume_pkl}")
+        vec_env = VecNormalize.load(str(resume_pkl), vec_env)
+        vec_env.training = True
+        vec_env.norm_reward = True
+    else:
+        vec_env = VecNormalize(vec_env, norm_obs=True, norm_reward=True, clip_obs=10.0)
+
+    eval_env = None
+    if eval_raw is not None:
+        eval_env = VecNormalize(eval_raw, norm_obs=True, norm_reward=False, training=False, clip_obs=10.0)
+        eval_env.obs_rms = vec_env.obs_rms
+
+    algo_cls = _resolve_algo_class(algo_name)
+    net_arch = list(algo_cfg.get("net_arch", [64, 64]))
+
+    if resume_zip is not None:
+        print(f"[DRPP] Resuming {algo_name.upper()} from {resume_zip}")
+        model = algo_cls.load(str(resume_zip), env=vec_env, device=device, tensorboard_log=str(tb_dir))
+        if resume_rb is not None:
+            print(f"[DRPP] Loading replay buffer from {resume_rb}")
+            model.load_replay_buffer(str(resume_rb))
+    else:
+        policy_kwargs: Dict[str, Any] = {"net_arch": net_arch}
+        kwargs: Dict[str, Any] = dict(
+            policy="MlpPolicy",
+            env=vec_env,
+            learning_rate=float(algo_cfg.get("learning_rate", 3e-4)),
+            buffer_size=int(algo_cfg.get("buffer_size", 300000)),
+            learning_starts=int(algo_cfg.get("learning_starts", 5000)),
+            batch_size=int(algo_cfg.get("batch_size", 256)),
+            gamma=float(algo_cfg.get("gamma", 0.99)),
+            train_freq=int(algo_cfg.get("train_freq", 1)),
+            gradient_steps=int(algo_cfg.get("gradient_steps", 1)),
+            device=device,
+            seed=seed,
+            verbose=1,
+            tensorboard_log=str(tb_dir),
+        )
+        if algo_name != "crossq":
+            kwargs["tau"] = float(algo_cfg.get("tau", 0.005))
+        if algo_name == "tqc":
+            policy_kwargs["n_quantiles"] = int(algo_cfg.get("tqc_n_quantiles", 25))
+            policy_kwargs["n_critics"] = int(algo_cfg.get("tqc_n_critics", 2))
+            kwargs["top_quantiles_to_drop_per_net"] = int(
+                algo_cfg.get("tqc_top_quantiles_to_drop_per_net", 2)
             )
-        else:
-            # 4. TD3 에이전트(모델)를 생성하고 하이퍼파라미터를 설정합니다.
-            model = TD3(
-                policy="MlpPolicy",         # 표준 다층 퍼셉트론 신경망 정책
-                env=env,                    # 사용할 환경
-                action_noise=action_noise,  # 액션 노이즈
-                buffer_size=500000,         # 리플레이 버퍼 크기 (50만)
-                learning_rate=1e-4,         # 학습률 (0.0001) - 낮춰서 안정성 확보
-                gamma=0.99,                 # 할인 계수
-                batch_size=256,              # 배치 사이즈
-                verbose=1,                  # 훈련 과정 로그를 터미널에 출력
-                tensorboard_log=f"runs/{run.id}"  # TensorBoard 로그 저장 경로
-            )   
-            # 5. 모델 훈련을 시작합니다.
-            rospy.loginfo("Starting model training...")
-            model.learn(
-                total_timesteps=500000,     # 총 훈련 스텝 수 (50만)
-                log_interval=1,            # 로그 출력 간격 (10 에피소드마다)
-                callback=callback_list  # 매 스텝마다 안전 종료 콜백을 실행
+        elif algo_name == "td3":
+            sigma = float(algo_cfg.get("td3_action_noise_sigma", 0.15))
+            n_actions = vec_env.action_space.shape[-1]
+            kwargs["action_noise"] = NormalActionNoise(
+                mean=np.zeros(n_actions), sigma=sigma * np.ones(n_actions)
             )
 
+        kwargs["policy_kwargs"] = policy_kwargs
+        model = algo_cls(**kwargs)
 
-        # 6. 훈련이 정상적으로 끝나거나 Ctrl+C로 중단되면, 최종 모델을 저장합니다.
-        rospy.loginfo("Training finished or stopped. Saving final model...")
-        model.save("competition_map2_v15.zip")
-        env.save("competition_map2_v15.pkl")  # VecNormalize 객체도 저장
+    use_wandb = bool(args.wandb or exp_cfg.get("use_wandb", False))
+    callbacks, wandb_run = _build_callbacks(
+        train_cfg=train_cfg,
+        vehicle_cfg=vehicle_cfg,
+        save_dir=save_dir,
+        eval_env=eval_env,
+        n_envs=n_envs,
+        mode=args.mode,
+        use_wandb=use_wandb,
+        render_train=bool(args.render_train),
+        render_every=int(args.render_every),
+    )
 
-    except rospy.ROSInterruptException:
-        # Ctrl+C가 눌리면 rospy.ROSInterruptException이 발생하지만,
-        # 콜백이 정상적으로 처리하므로 여기서는 특별한 작업을 할 필요가 없습니다.
-        rospy.logwarn("Training process interrupted by user.")
+    print(
+        f"[DRPP] Starting {algo_name.upper()} training | mode={args.mode} | "
+        f"n_envs={n_envs} | steps={total_timesteps} | save_dir={save_dir}"
+    )
+    try:
+        model.learn(
+            total_timesteps=total_timesteps,
+            reset_num_timesteps=(resume_zip is None),
+            callback=callbacks,
+            progress_bar=False,
+        )
+    except KeyboardInterrupt:
+        print("\n[DRPP] Training interrupted by user. Saving current checkpoint...")
     finally:
-        rospy.loginfo("--- Training script finished ---")
-        if run:
-            run.finish()
+        final_zip = save_dir / "final_model.zip"
+        final_pkl = save_dir / "vecnormalize.pkl"
+        final_npz = save_dir / "final_policy.npz"
+        model.save(str(final_zip))
+        vec_env.save(str(final_pkl))
+        if bool(train_cfg.get("callbacks", {}).get("save_replay_buffer", True)):
+            try:
+                model.save_replay_buffer(str(save_dir / "replay_buffer.pkl"))
+            except Exception as exc:
+                print(f"[DRPP] Skipped replay buffer save: {exc}")
+
+        export_sb3_to_npz(
+            model,
+            out_path=final_npz,
+            vec_normalize=vec_env,
+            lfd_min=float(lfd_cfg.get("min", 1.0)),
+            lfd_max=float(lfd_cfg.get("max", 5.0)),
+            path_length_ratio=float(lfd_cfg.get("path_length_ratio", 0.98)),
+            max_rate=float(lfd_cfg.get("max_rate", 4.0)),
+        )
+        print(f"[DRPP] Saved SB3 model:  {final_zip}")
+        print(f"[DRPP] Saved VecNorm:    {final_pkl}")
+        print(f"[DRPP] Exported NumPy:   {final_npz}")
+        vec_env.close()
+        if eval_env is not None:
+            eval_env.close()
+        if wandb_run is not None:
+            wandb_run.finish()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
