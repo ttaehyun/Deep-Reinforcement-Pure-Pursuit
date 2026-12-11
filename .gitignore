@@ -4,6 +4,14 @@ src/log/
 wandb/
 *.zip
 *.pkl
+*.npz
+*.csv
 models/
 Model/
+checkpoints/
+results/
 runs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
