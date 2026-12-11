@@ -100,6 +100,37 @@ def _make_fsds_env(
     return _init
 
 
+def _make_carla_env(
+    vehicle_cfg: Dict[str, Any],
+    train_cfg: Dict[str, Any],
+    track_path: Optional[str],
+    blueprint: str,
+    host: str,
+    port: int,
+    no_render: bool,
+    seed: int,
+    eval_mode: bool = False,
+) -> Callable[[], Any]:
+    from stable_baselines3.common.monitor import Monitor
+    from drpp.envs.carla_env import CarlaLfdEnv
+
+    def _init() -> Any:
+        env = CarlaLfdEnv(
+            vehicle_cfg=vehicle_cfg,
+            train_cfg=train_cfg,
+            track_path=track_path,
+            blueprint=blueprint,
+            host=host,
+            port=port,
+            no_render=no_render,
+            eval_mode=eval_mode,
+            seed=seed,
+        )
+        return Monitor(env)
+
+    return _init
+
+
 def _build_callbacks(
     train_cfg: Dict[str, Any],
     vehicle_cfg: Dict[str, Any],
@@ -302,7 +333,7 @@ def _build_callbacks(
 def parse_args() -> argparse.Namespace:
     pkg_root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description="Train DRPP v2 1D LFD agent.")
-    parser.add_argument("--mode", choices=["sim2d", "fsds"], default="sim2d")
+    parser.add_argument("--mode", choices=["sim2d", "fsds", "carla"], default="sim2d")
     parser.add_argument(
         "--vehicle-config",
         type=Path,
@@ -317,11 +348,21 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", type=str, default=None, help="Override device (auto|cuda|cpu)")
     parser.add_argument("--timesteps", type=int, default=None, help="Override total_timesteps")
     parser.add_argument("--n-envs", type=int, default=None, help="Override parallel env count for sim2d")
+    parser.add_argument("--track", type=str, default=None, help="Track .txt path (used in --mode carla)")
+    parser.add_argument("--blueprint", type=str, default="vehicle.erp42.erp42", help="CARLA vehicle blueprint ID")
+    parser.add_argument("--host", type=str, default="localhost", help="CARLA host")
+    parser.add_argument("--port", type=int, default=2000, help="CARLA port")
+    parser.add_argument("--no-render", action="store_true", help="Enable CARLA no_rendering_mode for fast fine-tuning")
     parser.add_argument(
         "--resume",
         type=Path,
         default=None,
         help="Path prefix or .zip model to resume/fine-tune (loads matching .pkl and replay buffer if present)",
+    )
+    parser.add_argument(
+        "--fresh-buffer",
+        action="store_true",
+        help="Skip loading previous replay buffer on --resume (recommended when fine-tuning sim2d -> carla)",
     )
     parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument("--wandb", action="store_true", help="Enable Weights & Biases logging")
@@ -350,7 +391,7 @@ def main() -> None:
     device = str(args.device or algo_cfg.get("device", "auto"))
     total_timesteps = int(args.timesteps or algo_cfg.get("total_timesteps", 400000))
     seed = int(exp_cfg.get("seed", 42))
-    n_envs = 1 if (args.mode == "fsds" or args.render_train) else int(args.n_envs or algo_cfg.get("n_envs", 8))
+    n_envs = 1 if (args.mode in ("fsds", "carla") or args.render_train) else int(args.n_envs or algo_cfg.get("n_envs", 8))
 
     out_root = args.output_dir or Path(exp_cfg.get("output_dir", "models"))
     run_name = f"{exp_cfg.get('name', 'drpp_v2')}_{args.mode}_{algo_name}"
@@ -363,6 +404,23 @@ def main() -> None:
         env_fns = [_make_sim2d_env(vehicle_cfg, train_cfg, i, seed, eval_mode=False) for i in range(n_envs)]
         vec_env: Any = SubprocVecEnv(env_fns) if n_envs > 1 else DummyVecEnv(env_fns)
         eval_raw = DummyVecEnv([_make_sim2d_env(vehicle_cfg, train_cfg, 1000, seed, eval_mode=True)])
+    elif args.mode == "carla":
+        vec_env = DummyVecEnv(
+            [
+                _make_carla_env(
+                    vehicle_cfg=vehicle_cfg,
+                    train_cfg=train_cfg,
+                    track_path=args.track,
+                    blueprint=args.blueprint,
+                    host=args.host,
+                    port=args.port,
+                    no_render=bool(args.no_render),
+                    seed=seed,
+                    eval_mode=False,
+                )
+            ]
+        )
+        eval_raw = None
     else:
         vec_env = DummyVecEnv([_make_fsds_env(vehicle_cfg, train_cfg, eval_mode=False)])
         eval_raw = None
@@ -411,9 +469,14 @@ def main() -> None:
     if resume_zip is not None:
         print(f"[DRPP] Resuming {algo_name.upper()} from {resume_zip}")
         model = algo_cls.load(str(resume_zip), env=vec_env, device=device, tensorboard_log=str(tb_dir))
-        if resume_rb is not None:
+        skip_rb = bool(args.fresh_buffer or args.mode == "carla")
+        if resume_rb is not None and not skip_rb:
             print(f"[DRPP] Loading replay buffer from {resume_rb}")
             model.load_replay_buffer(str(resume_rb))
+        elif skip_rb:
+            print("[DRPP] Starting with a fresh replay buffer for CARLA fine-tuning.")
+            # Collect a small warmup of real CARLA transitions before gradient updates
+            model.learning_starts = int(model.num_timesteps) + 500
     else:
         policy_kwargs: Dict[str, Any] = {"net_arch": net_arch}
         kwargs: Dict[str, Any] = dict(
