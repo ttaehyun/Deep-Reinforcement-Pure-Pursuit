@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+    <header revMajor="1" revMinor="4" name="" version="1" date="2026-12-11T13:52:51" north="1.6628511968363250e+02" south="-5.9150852113548204e+01" east="3.5101590659810131e+02" west="-2.6006161218749378e+02" vendor="MathWorks">
+        <userData>
+            <vectorScene program="RoadRunner" version="R2025b Update 3 (1.11.3.59fcf018bdf)"/>
+        </userData>
+    </header>
+    <road name="Road 0" length="6.2795462688567227e+02" id="0" junction="-1">
+        <link>
+            <predecessor elementType="road" elementId="1" contactPoint="end"/>
+            <successor elementType="junction" elementId="3"/>
+        </link>
+        <type s="0.0000000000000000e+00" type="town">
+            <speed max="40" unit="mph"/>
+        </type>
+        <planView>
+            <geometry s="0.0000000000000000e+00" x="-1.4216000366210938e+02" y="-8.3099994659423828e+00" hdg="3.4537422290705777e-03" length="1.5541890993470756e+02">
+                <line/>
+            </geometry>
+            <geometry s="1.5541890993470756e+02" x="1.3257979329078182e+01" y="-7.7732236806464901e+00" hdg="3.4537422290705777e-03" length="1.0529431512697487e+01">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="-1.4183211964614580e-02"/>
+            </geometry>
+            <geometry s="1.6594834144740506e+02" x="2.3782383495601536e+01" y="-7.9988517454547630e+00" hdg="-7.1216837276669498e-02" length="3.1588294538092455e+01">
+                <arc curvature="-1.4183211964614580e-02"/>
+            </geometry>
+            <geometry s="1.9753663598549753e+02" x="5.3751904735039716e+01" y="-1.7113060222870928e+01" hdg="-5.1924031431111173e-01" length="1.0529431512697487e+01">
+                <spiral curvStart="-1.4183211964614580e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="2.0806606749819503e+02" x="6.2619998931884766e+01" y="-2.2784999608993530e+01" hdg="-5.9391089381685314e-01" length="1.0057472684072547e+01">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="2.4450794530270503e-02"/>
+            </geometry>
+            <geometry s="2.1812354018226756e+02" x="7.1173048779733506e+01" y="-2.8063468999834555e+01" hdg="-4.7095429477082007e-01" length="3.0172418052217640e+01">
+                <arc curvature="2.4450794530270503e-02"/>
+            </geometry>
+            <geometry s="2.4829595823448520e+02" x="1.0051232959975142e+02" y="-3.1069002470509268e+01" hdg="2.6678529950537788e-01" length="1.0057472684072547e+01">
+                <spiral curvStart="2.4450794530270503e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="2.5835343091855776e+02" x="1.0995795905843620e+02" y="-2.7634328550169943e+01" hdg="3.8974189855141095e-01" length="1.5131816941795540e+01">
+                <line/>
+            </geometry>
+            <geometry s="2.7348524786035330e+02" x="1.2395499801635742e+02" y="-2.1884999513626099e+01" hdg="3.8974189855141139e-01" length="1.6096762566558972e+01">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="-1.2405117799348763e-02"/>
+            </geometry>
+            <geometry s="2.8958201042691229e+02" x="1.3903317962903910e+02" y="-1.6270312826868345e+01" hdg="2.8990078063825564e-01" length="4.8290287699676909e+01">
+                <arc curvature="-1.2405117799348763e-02"/>
+            </geometry>
+            <geometry s="3.3787229812658921e+02" x="1.8660244254431444e+02" y="-1.6728065665104069e+01" hdg="-3.0914592684067888e-01" length="1.6096762566558972e+01">
+                <spiral curvStart="-1.2405117799348763e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="3.5396906069314821e+02" x="2.0156978315139636e+02" y="-2.2631876509553059e+01" hdg="-4.0898704475383507e-01" length="3.4813286150129894e+00">
+                <line/>
+            </geometry>
+            <geometry s="3.5745038930816122e+02" x="2.0476398614494695e+02" y="-2.4016331695429695e+01" hdg="-4.0898704475383507e-01" length="1.4594262782761946e+01">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="1.7389268906592585e-02"/>
+            </geometry>
+            <geometry s="3.7204465209092319e+02" x="2.1837823420698078e+02" y="-2.9245107652986675e+01" hdg="-2.8209526474237334e-01" length="4.3782788348285834e+01">
+                <arc curvature="1.7389268906592585e-02"/>
+            </geometry>
+            <geometry s="4.1582744043920900e+02" x="2.6090373167269382e+02" y="-2.5039308045561043e+01" hdg="4.7925541532639748e-01" length="1.4594262782761946e+01">
+                <spiral curvStart="1.7389268906592585e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="4.3042170322197097e+02" x="2.7322998809814453e+02" y="-1.7244999170303345e+01" hdg="6.0614719533785966e-01" length="1.0564287488323089e+01">
+                <line/>
+            </geometry>
+            <geometry s="4.4098599071029406e+02" x="2.8191223800208513e+02" y="-1.1226468889457101e+01" hdg="6.0614719533785966e-01" length="1.1270632231588616e+01">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="1.2377848782999641e-02"/>
+            </geometry>
+            <geometry s="4.5225662294188265e+02" x="2.9102124934485613e+02" y="-4.5933598387174071e+00" hdg="6.7590028606356256e-01" length="3.3811896694765849e+01">
+                <arc curvature="1.2377848782999643e-02"/>
+            </geometry>
+            <geometry s="4.8606851963664849e+02" x="3.1227389006532132e+02" y="2.1387005870914997e+01" hdg="1.0944188304177800e+00" length="1.1270632231588616e+01">
+                <spiral curvStart="1.2377848782999643e-02" curvEnd="1.7347234759768071e-18"/>
+            </geometry>
+            <geometry s="4.9733915186823708e+02" x="3.1696998596191406e+02" y="3.1629998922348022e+01" hdg="1.1641719211434829e+00" length="6.5375797368643704e+00">
+                <line/>
+            </geometry>
+            <geometry s="5.0387673160510144e+02" x="3.1955567219752004e+02" y="3.7634511850709274e+01" hdg="1.1641719211434829e+00" length="8.4475574960891038e+00">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="2.5288396496048516e-02"/>
+            </geometry>
+            <geometry s="5.1232428910119052e+02" x="3.2261694712067236e+02" y="4.5503278309755991e+01" hdg="1.2709845128356179e+00" length="2.5342672488267308e+01">
+                <arc curvature="2.5288396496048516e-02"/>
+            </geometry>
+            <geometry s="5.3766696158945786e+02" x="3.2210316622265037e+02" y="7.0409174026454934e+01" hdg="1.9118600629884215e+00" length="8.4475574960891038e+00">
+                <spiral curvStart="2.5288396496048516e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="5.4611451908554693e+02" x="3.1871998596191406e+02" y="7.8144998550415039e+01" hdg="2.0186726546805556e+00" length="8.4838306451009142e+00">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="2.4181461160521334e-02"/>
+            </geometry>
+            <geometry s="5.5459834973064790e+02" x="3.1478863623969733e+02" y="8.5658491906247477e+01" hdg="2.1212483652990297e+00" length="2.5451491935302741e+01">
+                <arc curvature="2.4181461160521334e-02"/>
+            </geometry>
+            <geometry s="5.8004984166595068e+02" x="2.9583318611806192e+02" y="1.0203769959483589e+02" hdg="2.7367026290098755e+00" length="8.4838306451009142e+00">
+                <spiral curvStart="2.4181461160521334e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="5.8853367231105165e+02" x="2.8782891491884408e+02" y="1.0483765238298616e+02" hdg="2.8392783396283505e+00" length="3.9420954574620737e+01">
+                <line/>
+            </geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+        </elevationProfile>
+        <lateralProfile>
+            <superelevation s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <shape s="0.0000000000000000e+00" t="-7.1349999999999998e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+        </lateralProfile>
+        <lanes>
+            <laneOffset s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <laneSection s="0.0000000000000000e+00" singleSide="false">
+                <left>
+                    <lane id="4" type="sidewalk" level="false">
+                        <link>
+                            <predecessor id="4"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="2.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{7fd339d0-1028-3258-a8ce-c66d359eb87c}" travelDir="undirected">
+                                <predecessor id="4" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="3" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="3"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="6.3499999999999979e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="curb" width="1.5239999999999998e-01" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{fba8c33e-36d7-3bda-94c4-95faa513414d}" travelDir="undirected">
+                                <predecessor id="3" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="2" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="2"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="5.0000000000000000e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{8a18ac80-781f-34fb-9768-9efbc7db8309}" travelDir="undirected">
+                                <predecessor id="2" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <link>
+                            <predecessor id="1"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="3.5000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{a204a181-76cf-3d46-b706-64db50457964}" travelDir="backward">
+                                <predecessor id="1" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        <roadMark sOffset="0.0000000000000000e+00" type="solid solid" width="1.2500000000000000e-01" material="standard" weight="standard" color="yellow" laneChange="none"/>
+                        <userData/>
+                    </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="3.5000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{fe36964a-b667-30df-a06c-7e5d30c8a7de}" travelDir="forward">
+                                <predecessor id="-1" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-2" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="-2"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="5.0000000000000000e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{98e4899b-133d-371d-adfc-a8ead4950706}" travelDir="undirected">
+                                <predecessor id="-2" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-3" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="-3"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="6.3499999999999979e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="curb" width="1.5239999999999998e-01" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{18c4db66-65df-3c73-be5a-3bc4f31be305}" travelDir="undirected">
+                                <predecessor id="-3" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-4" type="sidewalk" level="false">
+                        <link>
+                            <predecessor id="-4"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="2.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{ad621588-f868-38c0-b3fa-24125e23bb87}" travelDir="undirected">
+                                <predecessor id="-4" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                </right>
+                <userData>
+                    <vectorLaneSection>
+                        <carriageway rightBoundary="-3" leftBoundary="3"/>
+                    </vectorLaneSection>
+                </userData>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="Road 1" length="3.0316523570781857e+02" id="1" junction="-1">
+        <link>
+            <predecessor elementType="road" elementId="2" contactPoint="end"/>
+            <successor elementType="road" elementId="0" contactPoint="start"/>
+        </link>
+        <type s="0.0000000000000000e+00" type="town">
+            <speed max="40" unit="mph"/>
+        </type>
+        <planView>
+            <geometry s="0.0000000000000000e+00" x="-9.5319999694824219e+01" y="1.3369000244140625e+02" hdg="-3.1042200628746173e+00" length="8.9119189760731761e+00">
+                <line/>
+            </geometry>
+            <geometry s="8.9119189760731761e+00" x="-1.0422569570968594e+02" y="1.3335701846736353e+02" hdg="-3.1042200628746164e+00" length="9.2925061890648486e+00">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="2.0000000000003357e-03"/>
+            </geometry>
+            <geometry s="1.8204425165138026e+01" x="-1.1351055753925237e+02" y="1.3298105399122002e+02" hdg="-3.0949275566855494e+00" length="2.7877518567194546e+01">
+                <arc curvature="2.0000000000003357e-03"/>
+            </geometry>
+            <geometry s="4.6081943732332576e+01" x="-1.4130705913665949e+02" y="1.3090518370813248e+02" hdg="-3.0391725195511512e+00" length="9.2925061890648486e+00">
+                <spiral curvStart="2.0000000000003357e-03" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="5.5374449921397428e+01" x="-1.5054477073536427e+02" y="1.2989786404647495e+02" hdg="-3.0298800133620869e+00" length="8.5533206118051659e+00">
+                <line/>
+            </geometry>
+            <geometry s="6.3927770533202590e+01" x="-1.5904477533173454e+02" y="1.2894433620209111e+02" hdg="-3.0298800133620869e+00" length="1.2271968490047295e+01">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="1.4437027888740765e-02"/>
+            </geometry>
+            <geometry s="7.6199739023249890e+01" x="-1.7119030655336920e+02" y="1.2721741338672523e+02" hdg="-2.9412946376918061e+00" length="3.6815905470141885e+01">
+                <arc curvature="1.4437027888740765e-02"/>
+            </geometry>
+            <geometry s="1.1301564449339178e+02" x="-2.0369395720831193e+02" y="1.1086769365537606e+02" hdg="-2.4097823836701249e+00" length="1.2271968490047295e+01">
+                <spiral curvStart="1.4437027888740765e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="1.2528761298343908e+02" x="-2.1232093521098065e+02" y="1.0214579927357025e+02" hdg="-2.3211970079998436e+00" length="1.2185046387567155e+01">
+                <line/>
+            </geometry>
+            <geometry s="1.3747265937100622e+02" x="-2.2063030679312106e+02" y="9.3233465158587762e+01" hdg="-2.3211970079998441e+00" length="7.5294254029079344e+00">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="2.6164451242178983e-02"/>
+            </geometry>
+            <geometry s="1.4500208477391416e+02" x="-2.2557918690946829e+02" y="8.7563195652003458e+01" hdg="-2.2226953660818398e+00" length="2.2588276208723805e+01">
+                <arc curvature="2.6164451242178983e-02"/>
+            </geometry>
+            <geometry s="1.6759036098263797e+02" x="-2.3334597449397094e+02" y="6.6701090326371954e+01" hdg="-1.6316855145738143e+00" length="7.5294254029079344e+00">
+                <spiral curvStart="2.6164451242178983e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="1.7511978638554592e+02" x="-2.3330998992919922e+02" y="5.9174997329711914e+01" hdg="-1.5331838726558100e+00" length="7.6614225790257597e+00">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="2.0227670803238295e-02"/>
+            </geometry>
+            <geometry s="1.8278120896457168e+02" x="-2.3282440537316114e+02" y="5.1531026903635443e+01" hdg="-1.4556975057492951e+00" length="2.2984267737077278e+01">
+                <arc curvature="2.0227670803238295e-02"/>
+            </geometry>
+            <geometry s="2.0576547670164896e+02" x="-2.2506621509324452e+02" y="3.0115149442782361e+01" hdg="-9.9077930431020533e-01" length="7.6614225790257597e+00">
+                <spiral curvStart="2.0227670803238295e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="2.1342689928067472e+02" x="-2.2054336664044430e+02" y="2.3933732282551059e+01" hdg="-9.1329293740369000e-01" length="1.1364056647546549e+01">
+                <line/>
+            </geometry>
+            <geometry s="2.2479095592822128e+02" x="-2.1359830705703865e+02" y="1.4938848688440892e+01" hdg="-9.1329293740369000e-01" length="6.8093855953423441e+00">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="2.3480837347514629e-02"/>
+            </geometry>
+            <geometry s="2.3160034152356363e+02" x="-2.0929589723299350e+02" y="9.6633708475606284e+00" hdg="-8.3334789960331879e-01" length="2.0428156786027035e+01">
+                <arc curvature="2.3480837347514629e-02"/>
+            </geometry>
+            <geometry s="2.5202849830959067e+02" x="-1.9252322189887099e+02" y="-1.6524025548438388e+00" hdg="-3.5367767280109064e-01" length="6.8093855953423441e+00">
+                <spiral curvStart="2.3480837347514629e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="2.5883788390493299e+02" x="-1.8602057902727557e+02" y="-3.6666101976004963e+00" hdg="-2.7373263500071854e-01" length="6.9716587997318085e+00">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="9.9397569930004051e-03"/>
+            </geometry>
+            <geometry s="2.6580954270466481e+02" x="-1.7928752626279473e+02" y="-5.4734971665901089e+00" hdg="-2.3908433784699490e-01" length="2.0914976399195425e+01">
+                <arc curvature="9.9397569930004051e-03"/>
+            </geometry>
+            <geometry s="2.8672451910386025e+02" x="-1.5860054028386682e+02" y="-8.2862687894486342e+00" hdg="-3.1194554924653950e-02" length="6.9716587997318085e+00">
+                <spiral curvStart="9.9397569930004051e-03" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="2.9369617790359206e+02" x="-1.5162948189706057e+02" y="-8.3427047328496009e+00" hdg="3.4537422290705777e-03" length="9.4690578042265656e+00">
+                <line/>
+            </geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+        </elevationProfile>
+        <lateralProfile>
+            <superelevation s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <shape s="0.0000000000000000e+00" t="-7.1349999999999998e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+        </lateralProfile>
+        <lanes>
+            <laneOffset s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <laneSection s="0.0000000000000000e+00" singleSide="false">
+                <left>
+                    <lane id="4" type="sidewalk" level="false">
+                        <link>
+                            <predecessor id="4"/>
+                            <successor id="4"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="2.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{89498fab-3295-3f77-a61d-f7667d7c11fd}" travelDir="undirected">
+                                <predecessor id="4" virtual="false"/>
+                                <successor id="4" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="3" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="3"/>
+                            <successor id="3"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="6.3499999999999979e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="curb" width="1.5239999999999998e-01" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{23c5989f-2ccf-37b9-82a6-916384da58c9}" travelDir="undirected">
+                                <predecessor id="3" virtual="false"/>
+                                <successor id="3" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="2" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="2"/>
+                            <successor id="2"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="5.0000000000000000e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{14529bca-dff8-3dde-a7bb-cb76be2345c2}" travelDir="undirected">
+                                <predecessor id="2" virtual="false"/>
+                                <successor id="2" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <link>
+                            <predecessor id="1"/>
+                            <successor id="1"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="3.5000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{82001fe5-f6a7-3e43-9757-a73a8254ed80}" travelDir="backward">
+                                <predecessor id="1" virtual="false"/>
+                                <successor id="1" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        <roadMark sOffset="0.0000000000000000e+00" type="solid solid" width="1.2500000000000000e-01" material="standard" weight="standard" color="yellow" laneChange="none"/>
+                        <userData/>
+                    </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1"/>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="3.5000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{9b6235db-f8cd-3f6b-bb7a-9cc7f796581f}" travelDir="forward">
+                                <predecessor id="-1" virtual="false"/>
+                                <successor id="-1" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-2" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="-2"/>
+                            <successor id="-2"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="5.0000000000000000e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{a8436c72-b451-350e-a809-fe551507e65a}" travelDir="undirected">
+                                <predecessor id="-2" virtual="false"/>
+                                <successor id="-2" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-3" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="-3"/>
+                            <successor id="-3"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="6.3499999999999979e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="curb" width="1.5239999999999998e-01" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{617ca950-ada2-388f-a466-4ecf6a538de9}" travelDir="undirected">
+                                <predecessor id="-3" virtual="false"/>
+                                <successor id="-3" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-4" type="sidewalk" level="false">
+                        <link>
+                            <predecessor id="-4"/>
+                            <successor id="-4"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="2.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{97dddef8-0029-333b-86f3-10af4252f501}" travelDir="undirected">
+                                <predecessor id="-4" virtual="false"/>
+                                <successor id="-4" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                </right>
+                <userData>
+                    <vectorLaneSection>
+                        <carriageway rightBoundary="-3" leftBoundary="3"/>
+                    </vectorLaneSection>
+                </userData>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="Road 2" length="2.3168489455545347e+02" id="2" junction="-1">
+        <link>
+            <predecessor elementType="junction" elementId="3"/>
+            <successor elementType="road" elementId="1" contactPoint="start"/>
+        </link>
+        <type s="0.0000000000000000e+00" type="town">
+            <speed max="40" unit="mph"/>
+        </type>
+        <planView>
+            <geometry s="0.0000000000000000e+00" x="1.2898480619256847e+02" y="1.3268586567608935e+02" hdg="-2.7420722446007320e+00" length="1.1421995276909840e+01">
+                <spiral curvStart="8.3696171933632726e-03" curvEnd="-1.7347234759768071e-18"/>
+            </geometry>
+            <geometry s="1.1421995276909840e+01" x="1.1861026961989606e+02" y="1.2791046264053898e+02" hdg="-2.6942733818038009e+00" length="1.1270152164753350e+01">
+                <line/>
+            </geometry>
+            <geometry s="2.2692147441663188e+01" x="1.0844898896754120e+02" y="1.2303555696752608e+02" hdg="-2.6942733818038009e+00" length="1.1391130262295663e+01">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="-2.0492673533640034e-02"/>
+            </geometry>
+            <geometry s="3.4083277703958849e+01" x="9.8001104204761333e+01" y="1.1851421792579822e+02" hdg="-2.8109907386259971e+00" length="3.4173390786886991e+01">
+                <arc curvature="-2.0492673533640034e-02"/>
+            </geometry>
+            <geometry s="6.8256668490845840e+01" x="6.4528156000021141e+01" y="1.1916870265368874e+02" hdg="2.7718904276204119e+00" length="1.1391130262295663e+01">
+                <spiral curvStart="-2.0492673533640034e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="7.9647798753141501e+01" x="5.4264997482299805e+01" y="1.2409499740600586e+02" hdg="2.6551730707982149e+00" length="1.1907279307014981e+01">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="1.0997310132764150e-02"/>
+            </geometry>
+            <geometry s="9.1555078060156490e+01" x="4.3621884611273416e+01" y="1.2942917314028819e+02" hdg="2.7206470924865593e+00" length="3.5721837921044944e+01">
+                <arc curvature="1.0997310132764150e-02"/>
+            </geometry>
+            <geometry s="1.2727691598120143e+02" x="9.0201579263830212e+00" y="1.3733130647713159e+02" hdg="3.1134912226166254e+00" length="1.1907279307014981e+01">
+                <spiral curvStart="1.0997310132764150e-02" curvEnd="0.0000000000000000e+00"/>
+            </geometry>
+            <geometry s="1.3918419528821642e+02" x="-2.8834138193804222e+00" y="1.3714620638777740e+02" hdg="-3.1042200628746173e+00" length="9.2500699267237053e+01">
+                <line/>
+            </geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+        </elevationProfile>
+        <lateralProfile>
+            <superelevation s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <shape s="0.0000000000000000e+00" t="-7.1349999999999998e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+        </lateralProfile>
+        <lanes>
+            <laneOffset s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <laneSection s="0.0000000000000000e+00" singleSide="false">
+                <left>
+                    <lane id="4" type="sidewalk" level="false">
+                        <link>
+                            <successor id="4"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="2.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{558239bc-15b7-3e24-a400-3f975158aee7}" travelDir="undirected">
+                                <successor id="4" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="3" type="shoulder" level="false">
+                        <link>
+                            <successor id="3"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="6.3499999999999979e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="curb" width="1.5239999999999998e-01" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{73ed2ead-28b6-32d3-9028-60ea49feffeb}" travelDir="undirected">
+                                <successor id="3" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="2" type="shoulder" level="false">
+                        <link>
+                            <successor id="2"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="5.0000000000000000e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{0cce851b-3917-394c-b2d7-89f285959c5f}" travelDir="undirected">
+                                <successor id="2" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <link>
+                            <successor id="1"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="3.5000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{5172b0e4-4974-33a2-8089-8abc383e3de9}" travelDir="backward">
+                                <successor id="1" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        <roadMark sOffset="0.0000000000000000e+00" type="solid solid" width="1.2500000000000000e-01" material="standard" weight="standard" color="yellow" laneChange="none"/>
+                        <userData/>
+                    </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="3.5000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{a9d3ed15-fa95-305f-9a48-875dd9ea61a1}" travelDir="forward">
+                                <successor id="-1" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-2" type="shoulder" level="false">
+                        <link>
+                            <successor id="-2"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="5.0000000000000000e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{946a104b-10fa-379b-9091-6d9060096f06}" travelDir="undirected">
+                                <successor id="-2" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-3" type="shoulder" level="false">
+                        <link>
+                            <successor id="-3"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="6.3499999999999979e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="curb" width="1.5239999999999998e-01" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{218eb488-4fa5-3b30-b362-f01d946cc512}" travelDir="undirected">
+                                <successor id="-3" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-4" type="sidewalk" level="false">
+                        <link>
+                            <successor id="-4"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="2.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{846b9f52-82f5-32fd-b941-e8a25cef7d82}" travelDir="undirected">
+                                <successor id="-4" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                </right>
+                <userData>
+                    <vectorLaneSection>
+                        <carriageway rightBoundary="-3" leftBoundary="3"/>
+                    </vectorLaneSection>
+                </userData>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="Road 6" length="1.2545774508373897e+02" id="6" junction="3">
+        <link>
+            <predecessor elementType="road" elementId="0" contactPoint="end"/>
+            <successor elementType="road" elementId="2" contactPoint="start"/>
+        </link>
+        <type s="0.0000000000000000e+00" type="town">
+            <speed max="40" unit="mph"/>
+        </type>
+        <planView>
+            <geometry s="0.0000000000000000e+00" x="2.5019570044565052e+02" y="1.1657446745305202e+02" hdg="2.8392783396283505e+00" length="2.1000000000000227e+00">
+                <line/>
+            </geometry>
+            <geometry s="2.1000000000000227e+00" x="2.4818998718261719e+02" y="1.1719999694824219e+02" hdg="2.8392783396283505e+00" length="5.4817911729068896e+01">
+                <line/>
+            </geometry>
+            <geometry s="5.6917911729068919e+01" x="1.9585806748829327e+02" y="1.3352095364332664e+02" hdg="2.8392783396283505e+00" length="1.5992365726315981e+01">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="1.1718616222518713e-02"/>
+            </geometry>
+            <geometry s="7.2910277455384900e+01" x="1.8045572706649395e+02" y="1.3780162226065809e+02" hdg="2.9329825378467795e+00" length="4.7977097178947936e+01">
+                <arc curvature="1.1718616222518713e-02"/>
+            </geometry>
+            <geometry s="1.2088737463433284e+02" x="1.3323242018820670e+02" y="1.3437180360338212e+02" hdg="-2.7879775800222300e+00" length="4.5703704494061412e+00">
+                <spiral curvStart="1.1718616222518713e-02" curvEnd="8.3696171933632726e-03"/>
+            </geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+        </elevationProfile>
+        <lateralProfile>
+            <superelevation s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <shape s="0.0000000000000000e+00" t="-7.1349999999999998e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+        </lateralProfile>
+        <lanes>
+            <laneOffset s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <laneOffset s="2.1000000000000227e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <laneSection s="0.0000000000000000e+00" singleSide="false">
+                <left>
+                    <lane id="4" type="sidewalk" level="false">
+                        <link>
+                            <predecessor id="4"/>
+                            <successor id="4"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="2.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <width sOffset="2.1000000000000227e+00" a="2.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{b92d53ee-036f-37a8-8cf1-35cffb15a0e1}" travelDir="undirected">
+                                <predecessor id="4" virtual="false"/>
+                                <successor id="4" virtual="false"/>
+                            </vectorLane>
+                            <vectorLane sOffset="2.1000000000000227e+00" laneId="{39ef28ce-4516-316c-826b-a3fd9dc3a775}" travelDir="undirected">
+                                <predecessor id="4" virtual="false"/>
+                                <successor id="4" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="3" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="3"/>
+                            <successor id="3"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="6.3499999999999979e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <width sOffset="2.1000000000000227e+00" a="6.3499999999999979e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="curb" width="1.5239999999999998e-01" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{d55ebc69-0e68-34d9-8b3e-0984462f2246}" travelDir="undirected">
+                                <predecessor id="3" virtual="false"/>
+                                <successor id="3" virtual="false"/>
+                            </vectorLane>
+                            <vectorLane sOffset="2.1000000000000227e+00" laneId="{1ba851ab-92ee-3256-b7ac-1fe705e44a0d}" travelDir="undirected">
+                                <predecessor id="3" virtual="false"/>
+                                <successor id="3" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="2" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="2"/>
+                            <successor id="2"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="5.0000000000000000e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <width sOffset="2.1000000000000227e+00" a="5.0000000000000000e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{6c7c5a7c-462e-3937-a830-e50294c9c634}" travelDir="undirected">
+                                <predecessor id="2" virtual="false"/>
+                                <successor id="2" virtual="false"/>
+                            </vectorLane>
+                            <vectorLane sOffset="2.1000000000000227e+00" laneId="{986f868d-28cc-372e-9d2c-a9059d64d089}" travelDir="undirected">
+                                <predecessor id="2" virtual="false"/>
+                                <successor id="2" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <link>
+                            <predecessor id="1"/>
+                            <successor id="1"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="3.5000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <width sOffset="2.1000000000000227e+00" a="3.5000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{1f9cc40e-47eb-31d3-be48-088161dccf1d}" travelDir="backward">
+                                <predecessor id="1" virtual="false"/>
+                                <successor id="1" virtual="false"/>
+                            </vectorLane>
+                            <vectorLane sOffset="2.1000000000000227e+00" laneId="{3c695b18-f098-3ada-b318-77c022d7f2cb}" travelDir="backward">
+                                <predecessor id="1" virtual="false"/>
+                                <successor id="1" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        <roadMark sOffset="0.0000000000000000e+00" type="solid solid" width="1.2500000000000000e-01" material="standard" weight="standard" color="yellow" laneChange="none"/>
+                        <userData/>
+                    </lane>
+                </center>
+                <userData>
+                    <vectorLaneSection>
+                        <carriageway rightBoundary="0" leftBoundary="3"/>
+                    </vectorLaneSection>
+                </userData>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="Road 7" length="1.2545774508373897e+02" id="7" junction="3">
+        <link>
+            <predecessor elementType="road" elementId="0" contactPoint="end"/>
+            <successor elementType="road" elementId="2" contactPoint="start"/>
+        </link>
+        <type s="0.0000000000000000e+00" type="town">
+            <speed max="40" unit="mph"/>
+        </type>
+        <planView>
+            <geometry s="0.0000000000000000e+00" x="2.5019570044565052e+02" y="1.1657446745305202e+02" hdg="2.8392783396283505e+00" length="2.1000000000000227e+00">
+                <line/>
+            </geometry>
+            <geometry s="2.1000000000000227e+00" x="2.4818998718261719e+02" y="1.1719999694824219e+02" hdg="2.8392783396283505e+00" length="5.4817911729068896e+01">
+                <line/>
+            </geometry>
+            <geometry s="5.6917911729068919e+01" x="1.9585806748829327e+02" y="1.3352095364332664e+02" hdg="2.8392783396283505e+00" length="1.5992365726315981e+01">
+                <spiral curvStart="0.0000000000000000e+00" curvEnd="1.1718616222518713e-02"/>
+            </geometry>
+            <geometry s="7.2910277455384900e+01" x="1.8045572706649395e+02" y="1.3780162226065809e+02" hdg="2.9329825378467795e+00" length="4.7977097178947936e+01">
+                <arc curvature="1.1718616222518713e-02"/>
+            </geometry>
+            <geometry s="1.2088737463433284e+02" x="1.3323242018820670e+02" y="1.3437180360338212e+02" hdg="-2.7879775800222300e+00" length="4.5703704494061412e+00">
+                <spiral curvStart="1.1718616222518713e-02" curvEnd="8.3696171933632726e-03"/>
+            </geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+        </elevationProfile>
+        <lateralProfile>
+            <superelevation s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <shape s="0.0000000000000000e+00" t="-7.1349999999999998e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+        </lateralProfile>
+        <lanes>
+            <laneOffset s="0.0000000000000000e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <laneOffset s="2.1000000000000227e+00" a="0.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+            <laneSection s="0.0000000000000000e+00" singleSide="false">
+                <center>
+                    <lane id="0" type="none" level="false">
+                        <roadMark sOffset="0.0000000000000000e+00" type="solid solid" width="1.2500000000000000e-01" material="standard" weight="standard" color="yellow" laneChange="none"/>
+                        <userData/>
+                    </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1"/>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="3.5000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <width sOffset="2.1000000000000227e+00" a="3.5000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{9c30ea67-a2e0-3b54-b300-1bac09ad8ff5}" travelDir="forward">
+                                <predecessor id="-1" virtual="false"/>
+                                <successor id="-1" virtual="false"/>
+                            </vectorLane>
+                            <vectorLane sOffset="2.1000000000000227e+00" laneId="{3362229e-6cb5-356c-b382-22af191beba5}" travelDir="forward">
+                                <predecessor id="-1" virtual="false"/>
+                                <successor id="-1" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-2" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="-2"/>
+                            <successor id="-2"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="5.0000000000000000e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <width sOffset="2.1000000000000227e+00" a="5.0000000000000000e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{7feb0a37-3081-349f-8850-b9fe7b755802}" travelDir="undirected">
+                                <predecessor id="-2" virtual="false"/>
+                                <successor id="-2" virtual="false"/>
+                            </vectorLane>
+                            <vectorLane sOffset="2.1000000000000227e+00" laneId="{2e5b2542-155c-3f31-bb49-f0de7bddd6b1}" travelDir="undirected">
+                                <predecessor id="-2" virtual="false"/>
+                                <successor id="-2" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-3" type="shoulder" level="false">
+                        <link>
+                            <predecessor id="-3"/>
+                            <successor id="-3"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="6.3499999999999979e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <width sOffset="2.1000000000000227e+00" a="6.3499999999999979e-01" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="curb" width="1.5239999999999998e-01" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{844d89ff-43ef-3b9d-89c2-3fabc81b45fb}" travelDir="undirected">
+                                <predecessor id="-3" virtual="false"/>
+                                <successor id="-3" virtual="false"/>
+                            </vectorLane>
+                            <vectorLane sOffset="2.1000000000000227e+00" laneId="{3600aaf2-74ac-3eb8-a4ee-799df8e4e756}" travelDir="undirected">
+                                <predecessor id="-3" virtual="false"/>
+                                <successor id="-3" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                    <lane id="-4" type="sidewalk" level="false">
+                        <link>
+                            <predecessor id="-4"/>
+                            <successor id="-4"/>
+                        </link>
+                        <width sOffset="0.0000000000000000e+00" a="2.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <width sOffset="2.1000000000000227e+00" a="2.0000000000000000e+00" b="0.0000000000000000e+00" c="0.0000000000000000e+00" d="0.0000000000000000e+00"/>
+                        <roadMark sOffset="0.0000000000000000e+00" type="none" width="0.0000000000000000e+00" material="standard" weight="standard" color="standard" laneChange="none"/>
+                        <speed sOffset="0.0000000000000000e+00" max="4.0000000000000000e+01" unit="mph"/>
+                        <height sOffset="0.0000000000000000e+00" inner="1.5239999999999998e-01" outer="1.5239999999999998e-01"/>
+                        <userData>
+                            <vectorLane sOffset="0.0000000000000000e+00" laneId="{6f57e5bf-6906-3de9-a76f-7f95252a5e4c}" travelDir="undirected">
+                                <predecessor id="-4" virtual="false"/>
+                                <successor id="-4" virtual="false"/>
+                            </vectorLane>
+                            <vectorLane sOffset="2.1000000000000227e+00" laneId="{509e1af5-9372-30c0-b8c9-a8b8ac1774a0}" travelDir="undirected">
+                                <predecessor id="-4" virtual="false"/>
+                                <successor id="-4" virtual="false"/>
+                            </vectorLane>
+                        </userData>
+                    </lane>
+                </right>
+                <userData>
+                    <vectorLaneSection>
+                        <carriageway rightBoundary="-3" leftBoundary="0"/>
+                    </vectorLaneSection>
+                </userData>
+            </laneSection>
+        </lanes>
+    </road>
+    <junction id="3" name="junction3">
+        <connection id="0" incomingRoad="2" connectingRoad="6" contactPoint="end">
+            <laneLink from="4" to="4"/>
+            <laneLink from="3" to="3"/>
+            <laneLink from="2" to="2"/>
+            <laneLink from="1" to="1"/>
+        </connection>
+        <connection id="1" incomingRoad="0" connectingRoad="7" contactPoint="start">
+            <laneLink from="-1" to="-1"/>
+            <laneLink from="-2" to="-2"/>
+            <laneLink from="-3" to="-3"/>
+            <laneLink from="-4" to="-4"/>
+        </connection>
+        <userData>
+            <vectorJunction junctionId="{bd6a6b79-d682-4e40-911a-f2fde3d4a60c}"/>
+        </userData>
+    </junction>
+</OpenDRIVE>
